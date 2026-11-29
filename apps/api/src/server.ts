@@ -44,8 +44,12 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// Server Start
-app.listen(env.PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${env.PORT}`);
-  console.log(`🏥 Health check: http://localhost:${env.PORT}/health`);
-});
+// Server Start (Test ke time start nahi hoga)
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(env.PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${env.PORT}`);
+    console.log(`🏥 Health check: http://localhost:${env.PORT}/health`);
+  });
+}
+
+export default app; // Test ke liye export kiya
