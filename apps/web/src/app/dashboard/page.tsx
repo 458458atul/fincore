@@ -1,5 +1,7 @@
 'use client';
 
+
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '../../lib/api';
@@ -70,12 +72,12 @@ export default function DashboardPage() {
             <div className="bg-white p-6 rounded-lg shadow-md">
               <h2 className="text-lg text-gray-600 mb-4">Quick Actions</h2>
               <div className="space-y-3">
-                <button className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
-                  Transfer Money
-                </button>
-                <button className="w-full bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300">
-                  View Statement
-                </button>
+                <Link href="/dashboard/transfer" className="block w-full text-center bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+  Transfer Money
+</Link>
+                <Link href="/dashboard/history" className="block w-full text-center bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300">
+  View Statement
+</Link>
               </div>
             </div>
           </div>
