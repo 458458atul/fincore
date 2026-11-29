@@ -78,6 +78,9 @@ export default function DashboardPage() {
                 <Link href="/dashboard/history" className="block w-full text-center bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300">
   View Statement
 </Link>
+<Link href="/dashboard/beneficiaries" className="block w-full text-center bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300 mt-3">
+  Manage Beneficiaries
+</Link>
               </div>
             </div>
           </div>
