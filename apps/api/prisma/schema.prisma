@@ -47,3 +47,33 @@ model Wallet {
 
   account          Account  @relation(fields: [accountId], references: [id])
 }
+
+
+
+model Transaction {
+  id             String   @id @default(uuid())
+  reference      String   @unique
+  idempotencyKey String?  @unique
+  type           String   // transfer, refund, reversal
+  status         String   // pending, completed, failed
+  amount         Decimal
+  currency       String   @default("INR")
+  fromAccountId  String
+  toAccountId    String
+  createdAt      DateTime @default(now())
+  completedAt    DateTime?
+
+  ledgerEntries  LedgerEntry[]
+}
+
+model LedgerEntry {
+  id              String   @id @default(uuid())
+  transactionId   String
+  accountId       String
+  entryType       String   // debit, credit
+  amount          Decimal
+  createdAt       DateTime @default(now())
+
+  transaction     Transaction @relation(fields: [transactionId], references: [id])
+}
+

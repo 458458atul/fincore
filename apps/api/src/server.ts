@@ -1,3 +1,4 @@
+import transferRoutes from './modules/transfer.routes';
 import accountRoutes from './modules/account.routes';
 import authRoutes from './modules/auth.routes';
 import express from 'express';
@@ -14,6 +15,7 @@ app.use(cors());
 app.use(express.json());
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/accounts', accountRoutes);
+app.use('/api/v1/transfers', transferRoutes);
 
 // Health Check API
 app.get('/health', async (req, res) => {
