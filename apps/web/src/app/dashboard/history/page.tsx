@@ -51,7 +51,12 @@ export default function HistoryPage() {
               <tbody>
                 {transactions.map((txn) => (
                   <tr key={txn.id} className="border-b hover:bg-gray-50">
-                    <td className="p-3 text-sm">{new Date(txn.createdAt).toLocaleString()}</td>
+                    <td className="p-3 text-sm">
+                      <div>{new Date(txn.createdAt).toLocaleString()}</div>
+                      <div className="text-[10px] text-gray-400 font-mono mt-1 select-all">
+                        ID: {txn.id}
+                      </div>
+                    </td>
                     <td className="p-3 text-sm capitalize">{txn.type}</td>
                     <td className="p-3 text-sm font-medium">₹{txn.amount}</td>
                     <td className="p-3 text-sm">

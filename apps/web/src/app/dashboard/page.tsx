@@ -81,6 +81,9 @@ export default function DashboardPage() {
 <Link href="/dashboard/beneficiaries" className="block w-full text-center bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300 mt-3">
   Manage Beneficiaries
 </Link>
+<Link href="/dashboard/disputes" className="block w-full text-center bg-red-100 text-red-700 py-2 rounded hover:bg-red-200 mt-3 font-medium">
+  Raise a Dispute
+</Link>
               </div>
             </div>
           </div>
