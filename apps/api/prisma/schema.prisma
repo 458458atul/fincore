@@ -111,3 +111,16 @@ model Dispute {
   transaction   Transaction @relation(fields: [transactionId], references: [id])
   user          User        @relation(fields: [userId], references: [id])
 }
+
+
+
+
+model ProviderEvent {
+  id        String   @id @default(uuid())
+  provider  String   @default("mock_provider")
+  eventId   String   @unique
+  eventType String
+  payload   Json
+  status    String   @default("processed")
+  createdAt DateTime @default(now())
+}

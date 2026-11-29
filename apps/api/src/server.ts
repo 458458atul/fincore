@@ -1,3 +1,4 @@
+import webhookRoutes from './modules/webhook.routes';
 import disputeRoutes from './modules/dispute.routes';
 import beneficiaryRoutes from './modules/beneficiary.routes';
 import reversalRoutes from './modules/reversal.routes';
@@ -24,6 +25,7 @@ app.use('/api/v1/transactions', historyRoutes);
 app.use('/api/v1/reversals', reversalRoutes);
 app.use('/api/v1/beneficiaries', beneficiaryRoutes);
 app.use('/api/v1/disputes', disputeRoutes);
+app.use('/api/v1/webhooks', webhookRoutes);
 
 
 // Health Check API
