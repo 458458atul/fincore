@@ -20,6 +20,7 @@ model User {
   role         String   @default("customer")
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+    beneficiaries Beneficiary[]
 }
 
 model Account {
@@ -77,3 +78,16 @@ model LedgerEntry {
   transaction     Transaction @relation(fields: [transactionId], references: [id])
 }
 
+
+
+model Beneficiary {
+  id            String   @id @default(uuid())
+  userId        String
+  name          String
+  accountNumber String
+  bankCode      String
+  nickname      String?
+  createdAt     DateTime @default(now())
+
+  user          User     @relation(fields: [userId], references: [id])
+}
