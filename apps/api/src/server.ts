@@ -1,3 +1,4 @@
+import disputeRoutes from './modules/dispute.routes';
 import beneficiaryRoutes from './modules/beneficiary.routes';
 import reversalRoutes from './modules/reversal.routes';
 import historyRoutes from './modules/history.routes';
@@ -22,7 +23,7 @@ app.use('/api/v1/transfers', transferRoutes);
 app.use('/api/v1/transactions', historyRoutes);
 app.use('/api/v1/reversals', reversalRoutes);
 app.use('/api/v1/beneficiaries', beneficiaryRoutes);
-
+app.use('/api/v1/disputes', disputeRoutes);
 
 
 // Health Check API
