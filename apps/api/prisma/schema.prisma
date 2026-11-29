@@ -21,3 +21,29 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 }
+
+model Account {
+  id            String   @id @default(uuid())
+  userId        String
+  accountNumber String   @unique
+  currency      String   @default("INR")
+  type          String   @default("wallet")
+  status        String   @default("active")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  wallet        Wallet?
+}
+
+model Wallet {
+  id               String   @id @default(uuid())
+  accountId        String   @unique
+  balance          Decimal  @default(0)
+  availableBalance Decimal  @default(0)
+  heldBalance      Decimal  @default(0)
+  version          Int      @default(0)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  account          Account  @relation(fields: [accountId], references: [id])
+}
