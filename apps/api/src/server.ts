@@ -1,3 +1,4 @@
+import reversalRoutes from './modules/reversal.routes';
 import historyRoutes from './modules/history.routes';
 import transferRoutes from './modules/transfer.routes';
 import accountRoutes from './modules/account.routes';
@@ -18,6 +19,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/accounts', accountRoutes);
 app.use('/api/v1/transfers', transferRoutes);
 app.use('/api/v1/transactions', historyRoutes);
+app.use('/api/v1/reversals', reversalRoutes);
 
 
 
