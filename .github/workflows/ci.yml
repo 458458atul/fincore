@@ -1,0 +1,94 @@
+name: FinCore CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # Job 1: Test Node.js Backend
+  test-api:
+    runs-on: ubuntu-latest
+    
+    # Test ke liye temporary database aur cache setup
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: fincore
+          POSTGRES_PASSWORD: password
+          POSTGRES_DB: fincore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: './apps/api/package-lock.json'
+
+      - name: Install Dependencies
+        working-directory: ./apps/api
+        run: npm ci
+
+      - name: Generate Prisma Client
+        working-directory: ./apps/api
+        run: npx prisma generate
+
+      - name: Run Database Migrations
+        working-directory: ./apps/api
+        env:
+          DATABASE_URL: postgresql://fincore:password@localhost:5432/fincore?schema=public
+        run: npx prisma migrate deploy
+
+      - name: Run Tests
+        working-directory: ./apps/api
+        env:
+          DATABASE_URL: postgresql://fincore:password@localhost:5432/fincore?schema=public
+          JWT_SECRET: test-secret-in-ci
+          NODE_ENV: test
+        run: npm test
+
+  # Job 2: Test Python Analytics
+  test-analytics:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        working-directory: ./services/analytics
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Pytest
+        working-directory: ./services/analytics
+        run: python -m pytest -v
