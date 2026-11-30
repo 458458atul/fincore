@@ -74,7 +74,7 @@ router.patch('/:id', authenticate, async (req: Request, res: Response) => {
       return res.status(400).json({ error: { code: 'VALIDATION_ERROR', details: parsed.error.issues } });
     }
 
-    const disputeId = req.params.id;
+   const disputeId = req.params.id as string;
     const dispute = await updateDisputeStatus(disputeId, parsed.data.status, parsed.data.resolution);
     res.status(200).json({ message: 'Dispute updated successfully', dispute });
   } catch (error: any) {

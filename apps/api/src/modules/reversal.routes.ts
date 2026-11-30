@@ -24,7 +24,7 @@ const authenticate = (req: Request, res: Response, next: any) => {
 router.post('/:transactionId', authenticate, async (req: Request, res: Response) => {
   try {
     const userId = (req as any).userId;
-    const transactionId = req.params.transactionId;
+   const transactionId = req.params.transactionId as string;
 
     const reversalTxn = await reverseTransaction(userId, transactionId);
     res.status(200).json({ message: 'Transaction reversed successfully', transaction: reversalTxn });

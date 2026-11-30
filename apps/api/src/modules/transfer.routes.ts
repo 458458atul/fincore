@@ -1,3 +1,4 @@
+import { prisma } from '../lib/prisma';
 import { Router, Request, Response } from 'express';
 import { createTransfer } from './transfer.service';
 import { z } from 'zod';

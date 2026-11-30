@@ -60,7 +60,7 @@ router.get('/', authenticate, async (req: Request, res: Response) => {
 router.delete('/:id', authenticate, async (req: Request, res: Response) => {
   try {
     const userId = (req as any).userId;
-    const beneficiaryId = req.params.id;
+    const beneficiaryId = req.params.id as string;
     await deleteBeneficiary(userId, beneficiaryId);
     res.status(200).json({ message: 'Beneficiary deleted successfully' });
   } catch (error: any) {
