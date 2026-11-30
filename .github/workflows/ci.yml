@@ -67,7 +67,7 @@ jobs:
           DATABASE_URL: postgresql://fincore:password@localhost:5432/fincore?schema=public
           JWT_SECRET: test-secret-in-ci
           NODE_ENV: test
-        run: npm test
+        run: npm run test:ci 
 
   # Job 2: Test Python Analytics
   test-analytics:

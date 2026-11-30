@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
 export default defineConfig({
@@ -6,6 +7,7 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-  url: "postgresql://fincore:password@localhost:5433/fincore?schema=public",
+    // Ye line GitHub Actions (port 5432) aur local (port 5433) dono par kaam karegi
+    url: process.env.DATABASE_URL,
   },
 });
